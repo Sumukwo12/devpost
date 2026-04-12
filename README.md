@@ -132,32 +132,6 @@ USE_WHISPER=true
 
 ---
 
-## 📱 WhatsApp Bot Integration
-
-Verify claims directly in WhatsApp via Twilio.
-
-### Setup
-1. Create a **Twilio Account** and set up a WhatsApp Sandbox.
-2. Configure environment variables in `backend/.env`:
-   - `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_PHONE_NUMBER`.
-3. Set your Twilio Webhook URL to: `https://your-api-domain.com/api/whatsapp/webhook`.
-4. The bot supports text, images, videos, and links.
-
----
-
-## 🏗️ Deployment Guide
-
-### Frontend (Vercel)
-1. Push your repository to GitHub.
-2. Connect to Vercel and set `NEXT_PUBLIC_API_URL` to your backend URL.
-3. Deploy.
-
-### Backend (Railway / Render / Docker)
-1. Use the provided `Dockerfile.backend`.
-2. Configure environment variables on the hosting platform.
-3. Ensure Tesseract and FFmpeg are available in the production environment (included in Dockerfile).
-
----
 
 ## 📁 Project Structure
 ```
