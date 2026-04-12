@@ -148,4 +148,4 @@ ClariFact/
 
 ---
 
-© 2024 ClariFact. Fighting misinformation one verification at a time.
+© 2026 ClariFact. Fighting misinformation one verification at a time.
