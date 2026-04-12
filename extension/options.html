@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClariFact Settings</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+      padding: 40px;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+      color: #1f2937;
+    }
+
+    .subtitle {
+      color: #6b7280;
+      margin-bottom: 30px;
+      font-size: 14px;
+    }
+
+    .section {
+      margin-bottom: 30px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #1f2937;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #e5e7eb;
+    }
+
+    .setting-item {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      color: #374151;
+    }
+
+    input[type="checkbox"],
+    input[type="text"],
+    textarea {
+      font-size: 14px;
+      padding: 8px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-family: inherit;
+    }
+
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      accent-color: #3b82f6;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      margin-top: 4px;
+    }
+
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+
+    .setting-description {
+      font-size: 12px;
+      color: #6b7280;
+      margin-top: 4px;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 30px;
+    }
+
+    button {
+      flex: 1;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .btn-save {
+      background: #3b82f6;
+      color: white;
+    }
+
+    .btn-save:hover {
+      background: #2563eb;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    }
+
+    .btn-reset {
+      background: #e5e7eb;
+      color: #1f2937;
+    }
+
+    .btn-reset:hover {
+      background: #d1d5db;
+    }
+
+    .btn-export {
+      background: #10b981;
+      color: white;
+    }
+
+    .btn-export:hover {
+      background: #059669;
+    }
+
+    .status-message {
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      display: none;
+      font-size: 14px;
+    }
+
+    .status-success {
+      background: #d1fae5;
+      color: #065f46;
+      border: 1px solid #6ee7b7;
+      display: block;
+    }
+
+    .status-error {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+      display: block;
+    }
+
+    .info-box {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 6px;
+      padding: 12px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      color: #0369a1;
+    }
+
+    .version {
+      text-align: center;
+      padding-top: 20px;
+      border-top: 1px solid #e5e7eb;
+      margin-top: 30px;
+      font-size: 12px;
+      color: #9ca3af;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>ClariFact Settings</h1>
+    <p class="subtitle">Configure your misinformation detection preferences</p>
+
+    <div id="status-message" class="status-message"></div>
+
+    <div class="info-box">
+      <strong>Tip:</strong> All settings are stored locally. Your data is never sent to external servers unless you enable network features.
+    </div>
+
+    <!-- General Settings -->
+    <div class="section">
+      <div class="section-title">General Settings</div>
+      
+      <div class="setting-item">
+        <label>
+          <input type="checkbox" id="enable-notifications" checked>
+          <span>Show notifications for suspicious content</span>
+        </label>
+        <div class="setting-description">Display popup alerts when misinformation is detected</div>
+      </div>
+
+      <div class="setting-item">
+        <label>
+          <input type="checkbox" id="auto-check-pages" checked>
+          <span>Auto-check pages on load</span>
+        </label>
+        <div class="setting-description">Automatically analyze page content for misinformation</div>
+      </div>
+
+      <div class="setting-item">
+        <label>
+          <input type="checkbox" id="highlight-links">
+          <span>Highlight suspicious links</span>
+        </label>
+        <div class="setting-description">Mark potentially dangerous links with visual indicators</div>
+      </div>
+
+      <div class="setting-item">
+        <label>
+          <input type="checkbox" id="enable-cache" checked>
+          <span>Cache verification results</span>
+        </label>
+        <div class="setting-description">Store recent verifications for faster repeat lookups (24 hours)</div>
+      </div>
+    </div>
+
+    <!-- API Settings -->
+    <div class="section">
+      <div class="section-title">API Configuration</div>
+      
+      <div class="setting-item">
+        <label for="api-url">Backend API URL</label>
+        <input type="text" id="api-url" placeholder="http://localhost:8000">
+        <div class="setting-description">Leave blank to use default endpoint</div>
+      </div>
+
+      <div class="setting-item">
+        <label for="api-timeout">Request Timeout (seconds)</label>
+        <input type="text" id="api-timeout" placeholder="30" value="30">
+        <div class="setting-description">How long to wait for API responses</div>
+      </div>
+    </div>
+
+    <!-- Notification Settings -->
+    <div class="section">
+      <div class="section-title">Notification Preferences</div>
+      
+      <div class="setting-item">
+        <label>
+          <input type="checkbox" id="notify-false" checked>
+          <span>Notify on likely false content</span>
+        </label>
+      </div>
+
+      <div class="setting-item">
+        <label>
+          <input type="checkbox" id="notify-suspicious" checked>
+          <span>Notify on suspicious content</span>
+        </label>
+      </div>
+
+      <div class="setting-item">
+        <label for="notification-sound">
+          <input type="checkbox" id="notification-sound">
+          <span>Play sound on notification</span>
+        </label>
+      </div>
+
+      <div class="setting-item">
+        <label for="notification-duration">Notification Duration (seconds)</label>
+        <input type="text" id="notification-duration" placeholder="10" value="10">
+        <div class="setting-description">How long to display notifications</div>
+      </div>
+    </div>
+
+    <!-- Privacy & Data -->
+    <div class="section">
+      <div class="section-title">Privacy & Data</div>
+      
+      <div class="setting-item">
+        <label>
+          <input type="checkbox" id="analytics" checked>
+          <span>Send anonymous usage statistics</span>
+        </label>
+        <div class="setting-description">Help improve ClariFact by sharing anonymized usage data</div>
+      </div>
+
+      <div class="setting-item">
+        <label>
+          <input type="checkbox" id="clear-cache-on-exit">
+          <span>Clear cache when closing browser</span>
+        </label>
+        <div class="setting-description">Automatically delete all stored data on browser exit</div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="button-group">
+      <button class="btn-save" onclick="saveSettings()">Save Settings</button>
+      <button class="btn-reset" onclick="resetSettings()">Reset to Defaults</button>
+      <button class="btn-export" onclick="exportData()">Export Data</button>
+    </div>
+
+    <div class="version">
+      ClariFact Extension v1.0.0
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
