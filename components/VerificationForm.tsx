@@ -173,7 +173,7 @@ export default function VerificationForm({ type, onResult }: VerificationFormPro
       </Button>
 
       <div className="text-xs text-muted-foreground text-center">
-        <p>Processing with AI verification engine</p>
+        <p>AI verification</p>
       </div>
     </form>
   );

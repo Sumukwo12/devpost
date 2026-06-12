@@ -160,10 +160,10 @@ export default function ResultCard({ result }: ResultCardProps) {
       <div className="flex gap-3">
         <Button variant="outline" className="flex-1 gap-2">
           <Share2 className="w-4 h-4" />
-          Share Result
+          Share
         </Button>
         <Button variant="outline" className="flex-1">
-          Download Report
+          Download 
         </Button>
       </div>
     </div>
