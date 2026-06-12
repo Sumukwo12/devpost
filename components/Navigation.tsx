@@ -75,10 +75,10 @@ export default function Navigation() {
             ))}
             <div className="flex flex-col gap-2 pt-2">
               <Button asChild variant="outline" className="w-full" size="sm">
-                <Link href="/verify">Try Now</Link>
+                <Link href="/verify">Try it</Link>
               </Button>
               <Button asChild className="w-full" size="sm">
-                <Link href="/verify">Get Started</Link>
+                <Link href="/verify">tarted</Link>
               </Button>
             </div>
           </div>
